@@ -4,12 +4,13 @@
 
 **High-speed data acquisition · OBD programming · Firmware reverse engineering**
 
-A privately developed Windows toolchain for Bosch EDC17CP44, built around a working diagnostic logger, a full-image flasher, and a substantial reverse-engineering knowledge base.
+**Fast EDC17CP44 data logger**, OBD flash/RAM readout, full-image programming and a working TriCore emulator — a privately developed Windows toolchain backed by a substantial reverse-engineering knowledge base.
 
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D4)
 ![Interface](https://img.shields.io/badge/interface-J2534-0A7E8C)
 ![Target](https://img.shields.io/badge/ECU-EDC17CP44-222222)
 [![Availability](https://img.shields.io/badge/commercial-licensing%20%2F%20acquisition-166534)](../../issues/new?template=acquisition.yml)
+[![Project page](https://img.shields.io/badge/project-page-55b3ff)](https://rmn131.github.io/edc17-diagnostics-platform/)
 
 </div>
 

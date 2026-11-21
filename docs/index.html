@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en" data-zcode-design>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EDC17CP44 Fast Logger &amp; OBD Flasher | rmn131</title>
+  <meta name="description" content="Fast EDC17CP44 data logger, 28-channel J2534 acquisition, OBD flash/RAM readout, full-image flasher and working TriCore QEMU emulator.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="author" content="rmn131">
+  <meta name="theme-color" content="#07080a">
+  <link rel="canonical" href="https://rmn131.github.io/edc17-diagnostics-platform/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="EDC17CP44 Diagnostics Platform">
+  <meta property="og:title" content="EDC17CP44 Fast Logger, OBD Flasher &amp; Reverse Engineering">
+  <meta property="og:description" content="High-rate J2534 logging, OBD flash/RAM read + write, full-image programming and a working TriCore emulator.">
+  <meta property="og:url" content="https://rmn131.github.io/edc17-diagnostics-platform/">
+  <meta property="og:image" content="https://rmn131.github.io/edc17-diagnostics-platform/assets/cover.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="EDC17CP44 Diagnostics Platform — 557 channels, 28 live slots, OBD read and write">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EDC17CP44 Fast Logger &amp; OBD Flasher">
+  <meta name="twitter:description" content="28-channel J2534 logging, OBD flash/RAM readout, full-image programming and working TriCore emulation.">
+  <meta name="twitter:image" content="https://rmn131.github.io/edc17-diagnostics-platform/assets/cover.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "EDC17CP44 Fast Logger and OBD Flasher",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows",
+    "url": "https://rmn131.github.io/edc17-diagnostics-platform/",
+    "sameAs": [
+      "https://github.com/rmn131/edc17-diagnostics-platform",
+      "https://t.me/rmn131"
+    ],
+    "author": {"@type": "Person", "name": "rmn131"},
+    "description": "A privately developed EDC17CP44 diagnostics platform with high-rate J2534 logging, OBD flash and RAM readout, full-image programming and a working TriCore QEMU emulator.",
+    "featureList": [
+      "557-channel EDC17 data catalog",
+      "28 simultaneous live channels at approximately 38–42 Hz with the acquisition patch",
+      "OBD flash and RAM readout across the full 4 MB PFlash range",
+      "Full-image OBD programming, verification, read-back and recovery workflows",
+      "Working QEMU TriCore firmware emulator",
+      "6,192 cataloged functions and 141,382 cross-references"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #07080a;
+      --surface: #101111;
+      --surface-raised: #1b1c1e;
+      --text: #f9f9f9;
+      --text-secondary: #cecece;
+      --muted: #9c9c9d;
+      --subtle: #6a6b6c;
+      --border: #252829;
+      --interactive: #55b3ff;
+      --success: #5fc992;
+      --button-text: #18191a;
+      --font-body: "Segoe UI", Arial, sans-serif;
+      --font-mono: Consolas, "Courier New", monospace;
+      --content: 1180px;
+      --radius: 16px;
+      --duration: 150ms;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      letter-spacing: 0.01em;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--interactive); text-underline-offset: 4px; }
+    a:hover { color: var(--text); }
+    a:focus-visible {
+      outline: 3px solid var(--interactive);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin: 0 auto; }
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .site-header {
+      position: static;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .brand svg { flex: 0 0 30px; }
+    .brand small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; letter-spacing: 0.08em; }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    nav a:hover { color: var(--text); }
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      background: var(--surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: opacity var(--duration) ease, border-color var(--duration) ease;
+    }
+    .button:hover { color: var(--text); border-color: var(--muted); }
+    .button-primary {
+      background: var(--text);
+      color: var(--button-text);
+      border-color: var(--text);
+      box-shadow: rgba(255,255,255,0.08) 0 1px 0 inset, rgba(0,0,0,0.2) 0 -1px 0 inset;
+    }
+    .button-primary:hover { color: var(--button-text); opacity: 0.86; }
+    .button svg { width: 18px; height: 18px; }
+    .hero { padding: 88px 0 64px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 56px;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+    h1 {
+      margin: 0 0 24px;
+      font-size: clamp(42px, 5.3vw, 70px);
+      line-height: 1.04;
+      letter-spacing: -0.028em;
+      font-weight: 600;
+      max-width: 12ch;
+    }
+    .hero-copy {
+      color: var(--text-secondary);
+      font-size: 18px;
+      max-width: 55ch;
+      margin: 0 0 32px;
+    }
+    .hero-copy strong { color: var(--text); font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 20px; color: var(--muted); font-size: 14px; max-width: 52ch; }
+    .product-window {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 0 0 1px var(--surface-raised), 0 20px 50px rgba(0,0,0,0.28);
+    }
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 14px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .window-markers { display: flex; gap: 7px; }
+    .window-markers span { width: 8px; height: 8px; border-radius: 50%; background: var(--subtle); }
+    .product-window img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .window-caption { padding: 12px 16px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); }
+    .metrics { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .metric { padding: 30px 24px; }
+    .metric + .metric { border-left: 1px solid var(--border); }
+    .metric-value { display: block; font-size: 32px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .metric-label { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    section { padding: 88px 0; }
+    .section-heading { max-width: 720px; margin-bottom: 42px; }
+    .section-heading .mono { color: var(--muted); margin: 0 0 12px; }
+    h2 { margin: 0 0 16px; font-size: clamp(30px, 4vw, 44px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 600; }
+    .section-heading p { margin: 0; color: var(--muted); max-width: 64ch; }
+    .capability-list { border-top: 1px solid var(--border); }
+    .capability {
+      display: grid;
+      grid-template-columns: 64px minmax(190px, 0.55fr) minmax(0, 1.45fr);
+      gap: 24px;
+      align-items: start;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .capability .num { color: var(--muted); padding-top: 4px; }
+    .capability h3 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 600; }
+    .capability p { margin: 0; color: var(--text-secondary); max-width: 70ch; }
+    .capability strong { color: var(--text); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .panel {
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 0 0 1px var(--bg) inset;
+    }
+    .panel h3 { margin: 0 0 14px; font-size: 23px; line-height: 1.25; font-weight: 600; }
+    .panel p { color: var(--text-secondary); margin: 0 0 16px; }
+    .panel p:last-child { margin-bottom: 0; }
+    .panel .mono { color: var(--muted); margin-bottom: 16px; }
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+    .data-table th, .data-table td { text-align: left; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .data-table th { color: var(--muted); font-size: 13px; font-weight: 500; }
+    .data-table td { color: var(--text-secondary); }
+    .data-table td:last-child { color: var(--text); text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .data-table tr:last-child td { border-bottom: 0; }
+    .screenshot-section { padding-top: 0; }
+    .screenshot-section .product-window { margin-top: 28px; }
+    .gallery-note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+    .links-row { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 24px; font-size: 14px; }
+    .links-row a { min-height: 32px; display: inline-flex; align-items: center; }
+    .closing { padding: 72px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--surface); }
+    .closing-inner { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 48px; align-items: center; }
+    .closing h2 { margin-bottom: 12px; }
+    .closing p { color: var(--text-secondary); max-width: 62ch; margin: 0; }
+    .closing-actions { justify-content: flex-end; }
+    footer { padding: 32px 0 42px; color: var(--muted); font-size: 14px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 32px; align-items: start; }
+    .footer-inner p { max-width: 76ch; margin: 0; }
+    .footer-links { display: flex; gap: 20px; flex-shrink: 0; }
+    .footer-links a { color: var(--muted); min-height: 32px; display: inline-flex; align-items: center; }
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      h1 { max-width: 15ch; }
+      .hero { padding-top: 64px; }
+      .metric-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric:nth-child(3) { border-left: 0; border-top: 1px solid var(--border); }
+      .metric:nth-child(4) { border-top: 1px solid var(--border); }
+      .split { grid-template-columns: 1fr; }
+      .closing-inner { grid-template-columns: 1fr; gap: 28px; }
+      .closing-actions { justify-content: flex-start; }
+      nav { gap: 14px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 32px, var(--content)); }
+      .header-inner { min-height: 68px; gap: 8px; flex-wrap: wrap; padding: 10px 0; }
+      nav { width: 100%; justify-content: space-between; gap: 8px; }
+      nav a { font-size: 12px; }
+      .brand small { display: none; }
+      .brand { font-size: 14px; }
+      .header-inner .button { padding: 9px 13px; min-height: 44px; }
+      .hero { padding: 48px 0; }
+      h1 { font-size: 42px; }
+      .hero-copy { font-size: 16px; }
+      .actions .button { width: 100%; }
+      section { padding: 64px 0; }
+      .metric { padding: 24px 14px; }
+      .metric-value { font-size: 27px; }
+      .capability { grid-template-columns: 38px 1fr; gap: 14px; }
+      .capability p { grid-column: 2; }
+      .panel { padding: 24px; }
+      .data-table td, .data-table th { padding: 12px 4px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="EDC17CP44 Diagnostics Platform home">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="26" height="26" rx="7" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M8 17.5L12 12L16 18L21 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 22H22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>EDC17CP44 <small>DIAGNOSTICS PLATFORM</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#engineering">Engineering</a>
+        <a href="#contact">Contact</a>
+        <a class="button" href="https://github.com/rmn131/edc17-diagnostics-platform" rel="me">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" data-od-id="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="status mono"><span class="status-dot" aria-hidden="true"></span>Available for licensing / acquisition</div>
+          <h1>Fast EDC17 logger. OBD read + write.</h1>
+          <p class="hero-copy">
+            A privately developed Windows toolchain for <strong>Bosch EDC17CP44</strong>: high-rate J2534 data logging, full-image OBD programming, flash/RAM extraction and a working TriCore QEMU emulator.
+          </p>
+          <div class="actions">
+            <a class="button button-primary" href="https://github.com/rmn131/edc17-diagnostics-platform">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8a10.2 10.2 0 0 0-3.2 19.9c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.2-1.5-1.2-1.5-1-.7 0-.7 0-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.3-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .9-.3 2.8 1a9.7 9.7 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.7.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.2 10.2 0 0 0 12 1.8Z"/></svg>
+              View technical showcase
+            </a>
+            <a class="button" href="https://t.me/rmn131" rel="me">Contact on Telegram</a>
+          </div>
+          <p class="hero-note">Technical evidence and product scope are available for due diligence. No source-code or firmware release is published.</p>
+        </div>
+        <div class="product-window">
+          <div class="window-bar mono"><span>Live measurement workspace</span><span class="window-markers" aria-hidden="true"><span></span><span></span><span></span></span></div>
+          <img src="assets/logger-measurements.png" width="1920" height="1080" alt="EDC17 fast logger showing the channel catalog, 27 selected channels and live engine measurements" fetchpriority="high">
+          <div class="window-caption">English UI · ECU-free demo mode shown · RU display mode also included</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Recorded project metrics" data-od-id="metrics">
+      <div class="wrap metric-grid">
+        <div class="metric"><span class="metric-value">557</span><span class="metric-label">measurable channels in the EDC17 catalog</span></div>
+        <div class="metric"><span class="metric-value">38–42 Hz</span><span class="metric-label">patched polling with a full 28-channel response</span></div>
+        <div class="metric"><span class="metric-value">4 MB</span><span class="metric-label">PFlash range available for OBD read + write</span></div>
+        <div class="metric"><span class="metric-value">6,192</span><span class="metric-label">firmware functions cataloged for analysis</span></div>
+      </div>
+    </section>
+
+    <section id="capabilities" data-od-id="capabilities">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="mono">Delivered toolchain</p>
+          <h2>Working instruments, not just research notes.</h2>
+          <p>The value is the combination: acquisition, programming, read-back, emulation and a reusable reverse-engineering base for the same ECU.</p>
+        </div>
+        <div class="capability-list">
+          <article class="capability">
+            <span class="num mono">01 / Log</span>
+            <h3>Fast EDC17CP44 data logger</h3>
+            <p>Any supported mix of <strong>28 live channels</strong>, presets, current/min/max values, stacked and normalized charts, cursor readouts, CSV rotation and PNG export. Stock polling is approximately 25–50 Hz on a typical 20-channel set; the in-ECU polling engine returns all 28 channels at approximately <strong>38–42 Hz</strong>.</p>
+          </article>
+          <article class="capability">
+            <span class="num mono">02 / Read</span>
+            <h3>OBD flash and RAM readout</h3>
+            <p>With the included read engine installed, the same J2534 OBD connection can extract selected memory windows or cover the <strong>full 4 MB PFlash range</strong>. Read-back data can be compared byte-for-byte with the intended image — without opening the ECU or switching to bench/boot equipment.</p>
+          </article>
+          <article class="capability">
+            <span class="num mono">03 / Write</span>
+            <h3>Full-image OBD flasher</h3>
+            <p>Write, verify, read-back, restore and rollback workflows with pre-flight checksums, retries and controlled abort. A recorded full 4 MB programming session took approximately <strong>349 seconds (5.8 minutes)</strong> and has been exercised on a real ECU.</p>
+          </article>
+          <article class="capability">
+            <span class="num mono">04 / Analyze</span>
+            <h3>Substantial reverse-engineering base</h3>
+            <p>A full firmware map, <strong>5,951 decompiled entries</strong>, 12,373 call edges, 141,382 cross-references and 42,229 inventoried branch sites. Includes UDS, flash-protocol, RTOS/CAN, calibration and RAM-context analysis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="screenshot-section" id="preview" data-od-id="product-preview">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="mono">Product preview</p>
+          <h2>Built for actual measurement work.</h2>
+          <p>Full-width stacked charts, selectable time windows, smoothing, pause/freeze, channel isolation and cursor values support transient analysis rather than just dashboard display.</p>
+        </div>
+        <div class="product-window">
+          <div class="window-bar mono"><span>Stacked engineering charts</span><span>30-second window</span></div>
+          <img src="assets/logger-charts.png" width="1920" height="1080" loading="lazy" alt="EDC17 logger full-width stacked charts showing air, load, engine speed, pedal and pressure channels">
+        </div>
+        <p class="gallery-note">Screenshot captured in demo mode. Performance figures come from separate recorded measurements, not from the demo renderer.</p>
+      </div>
+    </section>
+
+    <section id="engineering" data-od-id="engineering">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="mono">Engineering depth</p>
+          <h2>The emulator already runs the firmware.</h2>
+          <p>QEMU TriCore is operational development infrastructure, not a future promise or a mocked UI.</p>
+        </div>
+        <div class="split">
+          <article class="panel">
+            <p class="mono">Working QEMU TriCore</p>
+            <h3>Real execution with a defined fidelity boundary</h3>
+            <p>The emulator executes actual ECU firmware, native diagnostic/CAN exchanges and multi-zone programming workflows. A <strong>strict byte-for-byte PFlash match</strong> has been demonstrated.</p>
+            <p>Work remains on complete 1:1 behavior for selected finalization and scheduler paths. That boundary is explicit; the existing emulator is already useful for tracing, protocol work and offline analysis.</p>
+          </article>
+          <article class="panel">
+            <p class="mono">Recorded evidence</p>
+            <h3>Qualified validation, not inflated claims</h3>
+            <table class="data-table">
+              <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                <tr><td>Logger visual interaction scenarios</td><td>36/36</td></tr>
+                <tr><td>Main application self-test</td><td>27/27</td></tr>
+                <tr><td>Web end-to-end tests</td><td>26/26</td></tr>
+                <tr><td>Core and transport tests</td><td>40/40</td></tr>
+                <tr><td>Python module compilation</td><td>29/29</td></tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+        <div class="links-row">
+          <a href="https://github.com/rmn131/edc17-diagnostics-platform/blob/main/docs/CAPABILITIES.md">Full technical capabilities</a>
+          <a href="https://github.com/rmn131/edc17-diagnostics-platform/blob/main/docs/VALIDATION.md">Validation and boundaries</a>
+          <a href="https://github.com/rmn131/edc17-diagnostics-platform">Repository README</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="contact" data-od-id="contact">
+      <div class="wrap closing-inner">
+        <div>
+          <p class="mono">Commercial licensing · technology transfer · acquisition</p>
+          <h2>Continue from a working engineering base.</h2>
+          <p>Available scope can include the logger, high-rate acquisition patch, OBD flasher and read engine, reverse-engineering databases, emulator assets and a structured technical handover. Exact scope and terms are discussed privately.</p>
+        </div>
+        <div class="actions closing-actions">
+          <a class="button button-primary" href="https://t.me/rmn131" rel="me">Telegram @rmn131</a>
+          <a class="button" href="https://github.com/rmn131/edc17-diagnostics-platform/issues/new?template=acquisition.yml">Acquisition inquiry</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>Independent project. Bosch, EDC17, vehicle brands and adapter names belong to their respective owners; no affiliation or endorsement is implied. Use diagnostic and programming tools only on systems you own or are explicitly authorized to service.</p>
+      <div class="footer-links">
+        <a href="https://github.com/rmn131/edc17-diagnostics-platform/blob/main/LICENSE.md">License</a>
+        <a href="https://github.com/rmn131/edc17-diagnostics-platform">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

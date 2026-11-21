@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rmn131.github.io/edc17-diagnostics-platform/sitemap.xml
