@@ -45,9 +45,11 @@ The branch inventory contains **42,229** recorded sites. These metrics describe 
 
 ## Hardware and research boundaries
 
+- OBD flash/RAM readout is implemented and has been exercised on live memory ranges; selective post-write reads have been compared byte-for-byte. The approximately 25-minute full 4 MB read time is a transfer-model estimate, not a claimed measured full-dump benchmark.
 - The baseline full-image programming workflow has been exercised on a real ECU.
 - The custom raw-CAN ISO-TP path is described as bench-validated; the production transport path is J2534.
-- Experimental emulator states, free-zone programming research and counter-related modifications are not presented as completed production features.
+- The QEMU TriCore emulator is operational and has demonstrated strict byte-for-byte PFlash agreement after multi-zone programming. Complete 1:1 behavioral equivalence for every execution path remains in progress.
+- Experimental free-zone programming research and counter-related modifications are not presented as completed production features.
 - No claim is made that all EDC17 variants or all vehicle configurations are supported.
 
 ## Due-diligence evidence

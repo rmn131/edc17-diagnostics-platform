@@ -53,6 +53,17 @@ The custom flasher implements a complete programming session rather than a write
 
 A recorded full 4 MB programming session took approximately **349 seconds**, including the complete session workflow. Full-image programming has been exercised on a real ECU.
 
+### OBD flash and RAM readout
+
+Using the included firmware read engine, the toolchain can read ECU flash and RAM directly over OBD:
+
+- Selectable address ranges for targeted analysis and post-write verification.
+- Coverage of the complete 4 MB PFlash address space, plus supported RAM and PSPR ranges.
+- Byte-for-byte comparison of data read back from the ECU against the intended image.
+- Reusable host-side cascade for memory extraction rather than a one-off capture.
+
+A full 4 MB read is chunked and transport-bound; the current estimate is approximately **25 minutes**, based on measured transfer timing. This is distinct from the approximately 5.8-minute full programming session.
+
 Advanced research modes and experimental patches are separate from this baseline claim and are not sold as universally production-ready.
 
 ## 4. Reverse-engineering knowledge base
@@ -81,15 +92,19 @@ The research base also covers:
 
 Exact low-level addresses, credentials and firmware artifacts are withheld from the public showcase.
 
-## 5. Emulation and supporting tools
+## 5. Working emulation and supporting tools
 
-- QEMU TriCore research environment for offline execution and tracing.
-- Diagnostic-protocol test harnesses and firmware-state inspection.
-- Bench-validated ISO-TP implementation over raw CAN.
-- Live RAM calibration-switching research with reversible state handling.
-- Offline image validators, checksum tooling and comparison workflows.
+The **QEMU TriCore emulator is operational**, not a mock or a future plan. It already executes the actual ECU firmware and supports:
 
-Emulation results are treated as research evidence, not as a blanket substitute for hardware validation.
+- Native firmware boot and diagnostic-session execution for the covered scenarios.
+- MultiCAN/UDS exchanges and multi-zone flash programming workflows.
+- Strict byte-for-byte PFlash comparison after programming; a complete match has been demonstrated.
+- STM/SRC interrupt modeling, scheduler execution and firmware-state tracing.
+- Diagnostic-protocol harnesses and repeatable offline analysis.
+
+Full **1:1 ECU behavioral equivalence is not yet complete**. Selected finalization and scheduler paths still require correction, and emulator results are not treated as a blanket substitute for hardware validation. The working emulator is already useful engineering infrastructure while that remaining fidelity work continues.
+
+Supporting technology also includes a bench-validated ISO-TP implementation over raw CAN, reversible RAM calibration-switching research, offline image validators, checksum tooling and comparison workflows.
 
 ## Intended buyer use cases
 

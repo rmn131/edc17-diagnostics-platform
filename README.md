@@ -27,9 +27,12 @@ This repository is a **technical showcase, not a source-code release**. The proj
 |---|---|
 | **Fast data logger** | 557-channel catalog; up to 28 simultaneous live channels; English/Russian web UI; presets; now/min/max measurements; stacked and normalized charts; cursor readouts; pause/freeze; CSV with rotation; PNG export; ECU-free demo mode |
 | **High-rate acquisition patch** | In-ECU polling engine returns all 28 selected channels in one response; channel table can be updated in RAM without another flash |
+| **OBD flash/RAM readout** | Custom read engine extracts ECU flash and RAM over OBD, from selective windows to the full 4 MB PFlash address range; supports byte-for-byte post-write comparison |
 | **Full-image OBD flasher** | Write, verify, read-back, restore and rollback workflows; pre-flight checksum validation; session retries; controlled abort |
 | **Reverse-engineering base** | Full 4 MB firmware map; 6,192 cataloged functions; 5,951 decompiled entries; call graph, cross-references, branch semantics, named-function database, UDS and flash-protocol analysis |
-| **Emulation and analysis tooling** | QEMU TriCore research harness, RTOS/CAN mapping, RAM calibration switching and offline validation workflows |
+| **Working QEMU TriCore emulator** | Executes the actual ECU firmware, native diagnostic/CAN exchanges and multi-zone flash workflows; supports strict PFlash comparison, RTOS tracing and offline validation. Complete 1:1 hardware equivalence for every execution path is still being closed |
+
+**Key differentiator: OBD read + write.** With the included read engine installed, the same J2534 OBD connection can program the ECU and extract flash/RAM — from selected verification windows to the full 4 MB PFlash range — without opening the ECU or switching to bench/boot equipment.
 
 ## Performance and scale
 
@@ -40,6 +43,7 @@ This repository is a **technical showcase, not a source-code release**. The proj
 | Stock polling, typical 20-channel set | **~25–50 Hz** |
 | Patched polling, full 28-channel response | **~38–42 Hz** |
 | Full 4 MB programming session | **~349 seconds (~5.8 min)** |
+| OBD read coverage | **Flash + RAM; full 4 MB PFlash range** |
 | Firmware functions cataloged | **6,192** |
 | Decompiled function entries | **5,951** |
 | Call-graph edges / cross-references | **12,373 / 141,382** |
@@ -76,6 +80,8 @@ The project is more than a front end:
 - Vendor flash protocol analyzed end to end, complemented by a custom programming workflow.
 - Bench-validated ISO-TP transport over raw CAN, separate from the production J2534 path.
 - A reusable research base rather than a collection of one-off patches.
+
+**The emulator is already operational.** It runs the real firmware, supports native diagnostic/CAN exchanges and multi-zone programming, and has demonstrated a strict byte-for-byte PFlash match. The remaining work is complete 1:1 fidelity for selected finalization and scheduler paths — not bringing up an emulator from scratch.
 
 See [Capabilities](docs/CAPABILITIES.md) and [Validation notes](docs/VALIDATION.md) for the detailed, qualified status.
 
