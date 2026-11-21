@@ -1,0 +1,32 @@
+# Local/editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Logs and temporary exports
+*.log
+*.tmp
+*.bak
+*.csv
+
+# Never publish product or firmware artifacts in this showcase
+*.bin
+*.hex
+*.s19
+*.a2l
+*.sq3
+*.sqlite
+*.db
+*.py
+*.pyc
+*.exe
+*.dll
+
+# Secrets and local configuration
+.env
+*.pem
+*.key
+*token*
+*secret*

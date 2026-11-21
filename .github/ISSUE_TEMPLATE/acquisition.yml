@@ -1,0 +1,40 @@
+name: Acquisition interest
+description: Start a private commercial or technical conversation about the project.
+title: "[Acquisition] "
+labels: ["acquisition"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your interest. **This issue is public.** Do not include confidential information, credentials, firmware or sensitive vehicle data. Leave only enough information to establish a private conversation.
+  - type: input
+    id: organization
+    attributes:
+      label: Name / organization
+      description: Individual, company or team name.
+      placeholder: Your name or organization
+    validations:
+      required: true
+  - type: textarea
+    id: interest
+    attributes:
+      label: Area of interest
+      description: Logger, high-rate acquisition, flasher, reverse-engineering base, licensing or full acquisition.
+      placeholder: Briefly describe your intended use case and desired scope.
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Preferred private contact channel
+      description: An email address, forum handle or other suitable contact route.
+      placeholder: How should the project owner contact you?
+    validations:
+      required: true
+  - type: checkboxes
+    id: public-acknowledgement
+    attributes:
+      label: Public-issue acknowledgement
+      options:
+        - label: I understand that this issue is public and contains no confidential information.
+          required: true
