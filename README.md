@@ -2,9 +2,9 @@
 
 # EDC17CP44 Diagnostics Platform
 
-**High-speed data acquisition · OBD programming · Firmware reverse engineering**
+**Bosch EDC17 reverse engineering · Fast J2534 logger · OBD flash/RAM read+write · TriCore QEMU**
 
-**Fast EDC17CP44 data logger**, OBD flash/RAM readout, full-image programming and a working TriCore emulator — a privately developed Windows toolchain backed by a substantial reverse-engineering knowledge base.
+**Bosch EDC17CP44 reverse engineering**, fast data logger, OBD flash/RAM readout, full-image programming and a working TriCore emulator — a privately developed Windows toolchain backed by a substantial reverse-engineering knowledge base.
 
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D4)
 ![Interface](https://img.shields.io/badge/interface-J2534-0A7E8C)

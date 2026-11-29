@@ -1,4 +1,4 @@
-# Technical capabilities
+# Bosch EDC17CP44 technical capabilities and reverse engineering
 
 This document describes the implemented product scope at a technical level without publishing source code, firmware images, credentials or sensitive implementation details.
 
@@ -66,7 +66,7 @@ A full 4 MB read is chunked and transport-bound; the current estimate is approxi
 
 Advanced research modes and experimental patches are separate from this baseline claim and are not sold as universally production-ready.
 
-## 4. Reverse-engineering knowledge base
+## 4. EDC17 firmware reverse-engineering knowledge base
 
 The firmware work provides a reusable map of the target rather than isolated byte patches:
 
