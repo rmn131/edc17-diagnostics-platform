@@ -2,9 +2,9 @@
 
 # EDC17CP44 Diagnostics Platform
 
-**Bosch EDC17 reverse engineering · Fast J2534 logger · OBD flash/RAM read+write · TriCore QEMU**
+**Bosch EDC17 TriCore reverse engineering · Fast J2534 logger · OBD flash/RAM read+write · TriCore QEMU emulator**
 
-**Bosch EDC17CP44 reverse engineering**, fast data logger, OBD flash/RAM readout, full-image programming and a working TriCore emulator — a privately developed Windows toolchain backed by a substantial reverse-engineering knowledge base.
+**Bosch EDC17CP44 reverse engineering on the Infineon TriCore processor**, fast data logger, OBD flash/RAM readout, full-image programming and a working TriCore emulator — a privately developed Windows toolchain backed by a substantial reverse-engineering knowledge base.
 
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D4)
 ![Interface](https://img.shields.io/badge/interface-J2534-0A7E8C)
@@ -30,7 +30,7 @@ This repository is a **technical showcase, not a source-code release**. The proj
 | **High-rate acquisition patch** | In-ECU polling engine returns all 28 selected channels in one response; channel table can be updated in RAM without another flash |
 | **OBD flash/RAM readout** | Custom read engine extracts ECU flash and RAM over OBD, from selective windows to the full 4 MB PFlash address range; supports byte-for-byte post-write comparison |
 | **Full-image OBD flasher** | Write, verify, read-back, restore and rollback workflows; pre-flight checksum validation; session retries; controlled abort |
-| **Reverse-engineering base** | Full 4 MB firmware map; 6,192 cataloged functions; 5,951 decompiled entries; call graph, cross-references, branch semantics, named-function database, UDS and flash-protocol analysis |
+| **Infineon TriCore reverse-engineering base** | Full 4 MB EDC17 firmware map; 6,192 cataloged functions; 5,951 decompiled entries; call graph, cross-references, branch semantics, named-function database, UDS and flash-protocol analysis |
 | **Working QEMU TriCore emulator** | Executes the actual ECU firmware, native diagnostic/CAN exchanges and multi-zone flash workflows; supports strict PFlash comparison, RTOS tracing and offline validation. Complete 1:1 hardware equivalence for every execution path is still being closed |
 
 **Key differentiator: OBD read + write.** With the included read engine installed, the same J2534 OBD connection can program the ECU and extract flash/RAM — from selected verification windows to the full 4 MB PFlash range — without opening the ECU or switching to bench/boot equipment.

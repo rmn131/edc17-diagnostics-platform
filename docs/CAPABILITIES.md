@@ -1,4 +1,4 @@
-# Bosch EDC17CP44 technical capabilities and reverse engineering
+# Bosch EDC17CP44 technical capabilities and Infineon TriCore reverse engineering
 
 This document describes the implemented product scope at a technical level without publishing source code, firmware images, credentials or sensitive implementation details.
 
@@ -66,7 +66,7 @@ A full 4 MB read is chunked and transport-bound; the current estimate is approxi
 
 Advanced research modes and experimental patches are separate from this baseline claim and are not sold as universally production-ready.
 
-## 4. EDC17 firmware reverse-engineering knowledge base
+## 4. EDC17 Infineon TriCore firmware reverse-engineering knowledge base
 
 The firmware work provides a reusable map of the target rather than isolated byte patches:
 
@@ -94,7 +94,7 @@ Exact low-level addresses, credentials and firmware artifacts are withheld from 
 
 ## 5. Working emulation and supporting tools
 
-The **QEMU TriCore emulator is operational**, not a mock or a future plan. It already executes the actual ECU firmware and supports:
+The **QEMU Infineon TriCore emulator is operational**, not a mock or a future plan. It already executes the actual ECU firmware and supports:
 
 - Native firmware boot and diagnostic-session execution for the covered scenarios.
 - MultiCAN/UDS exchanges and multi-zone flash programming workflows.
